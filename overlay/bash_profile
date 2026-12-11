@@ -1,0 +1,4 @@
+# Auto-start MacFinder OS on the first console (tty1)
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  while true; do cage -s -- /opt/macfinder/start.sh; sleep 1; done
+fi
